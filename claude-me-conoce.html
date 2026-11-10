@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude me conoce · Freddy Hernandez Ramirez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bungee&family=Inter:wght@500;600&family=Monoton&family=Oswald:wght@500;700&family=Permanent+Marker&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c1a10;
+    --bg2: #12261a;
+    --night-1: #070b1f;
+    --night-2: #1a0f33;
+    --night-3: #3a1342;
+    --gold: #ffd23f;
+    --ink: #0a0a12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+    font-family: "Inter", system-ui, sans-serif;
+    color: #fff;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(255,214,102,.10) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 30%, rgba(255,214,102,.08) 0 2px, transparent 3px),
+      radial-gradient(circle at 45% 70%, rgba(255,214,102,.08) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 90% 85%, rgba(255,214,102,.10) 0 2px, transparent 3px),
+      repeating-conic-gradient(var(--bg) 0% 25%, var(--bg2) 0% 50%);
+    background-size: 220px 220px, 260px 260px, 180px 180px, 300px 300px, 8px 8px;
+  }
+
+  .card {
+    width: 480px;
+    max-width: 100%;
+    border: 4px solid #000;
+    box-shadow: 0 0 0 2px #2a2a3a, 0 20px 50px rgba(0,0,0,.7);
+    overflow: hidden;
+    background:
+      radial-gradient(1px 1px at 12% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 31% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 83% 11%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 4%, #fff 50%, transparent 51%),
+      linear-gradient(var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%);
+  }
+
+  /* ---------- HERO: skyline + valla principal ---------- */
+  .hero { position: relative; height: 250px; }
+  .hero > svg.sky { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .roof-board {
+    position: absolute; left: 22px; right: 22px; top: 40px; height: 118px;
+    background: radial-gradient(ellipse at 50% 40%, #1b1b2c, #05050a 80%);
+    border: 4px solid #1c1c26;
+    outline: 4px dotted #ffe8a0;
+    outline-offset: -12px;
+    box-shadow: 0 0 0 2px #444, 0 0 40px 6px rgba(255,170,40,.55), 0 0 90px 14px rgba(255,60,120,.25);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .roof-board::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 3px;
+    background: linear-gradient(90deg, transparent, #ff3d71, #ffb020, transparent);
+    box-shadow: 0 6px 0 -1px #ff3d71, 0 12px 0 -2px #ffb020;
+    opacity: .0;
+  }
+  .roof-board h1 {
+    font-family: "Bungee", sans-serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    background: linear-gradient(#fff 0%, #fff4c0 40%, #ffb020 55%, #ff3d71 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255,170,40,.9)) drop-shadow(3px 3px 0 #7a1030);
+  }
+  .leg { position: absolute; top: 158px; width: 8px; height: 30px; background: #1c1c26; border: 1px solid #444; }
+  .leg.l { left: 70px; } .leg.r { right: 70px; }
+
+  /* ---------- Calle: señal ---------- */
+  .corner {
+    position: relative; height: 205px;
+    background:
+      linear-gradient(90deg, #120a24 0 14%, transparent 14% 86%, #120a24 86% 100%),
+      linear-gradient(var(--night-3), #24102e);
+    display: flex; justify-content: center; align-items: flex-start;
+    overflow: hidden;
+  }
+  .corner::before, .corner::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 14%;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 10px, rgba(255,210,90,.55) 10px 16px, transparent 16px 24px),
+      repeating-linear-gradient(90deg, transparent 0 14px, rgba(0,0,0,.65) 14px 18px);
+    opacity: .5;
+  }
+  .corner::before { left: 0; } .corner::after { right: 0; }
+  .pole { position: absolute; top: 120px; width: 8px; height: 85px; background: linear-gradient(90deg, #555, #999, #444); }
+  .stop {
+    position: relative; margin-top: 8px; width: 176px; height: 176px;
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    background: #fff;
+    filter: drop-shadow(0 0 14px rgba(255,40,40,.65));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stop-in {
+    width: calc(100% - 14px); height: calc(100% - 14px);
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    background: radial-gradient(circle at 35% 30%, #e8202a, #a60f17);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: "Oswald", sans-serif; font-weight: 700;
+    font-size: 15px; line-height: 1.25; letter-spacing: 1px;
+    color: #fff;
+    padding: 0 18px;
+  }
+  .stop-in span { display: block; }
+  .stop-in .dot { font-size: 13px; letter-spacing: 3px; color: #ffe08a; }
+  .cross {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 22px;
+    background: repeating-linear-gradient(90deg, #ddd 0 22px, #1a1a22 22px 40px);
+    transform: perspective(200px) rotateX(55deg); transform-origin: bottom;
+    opacity: .85;
+  }
+
+  /* ---------- Muro con grafiti ---------- */
+  .wall {
+    position: relative; padding: 26px 12px 38px; text-align: center;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.45) 0 3px, transparent 3px 22px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 3px, transparent 3px 54px),
+      repeating-linear-gradient(90deg, #7a3b2c 0 26px, #6a3025 26px 54px, #85432f 54px 80px);
+    border-top: 6px solid #2a2a33;
+    border-bottom: 6px solid #2a2a33;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.6);
+    overflow: hidden;
+  }
+  .graffiti { font-family: "Permanent Marker", cursive; transform: rotate(-4deg); position: relative; }
+  .graffiti .a {
+    display: block; font-size: 76px; line-height: 1; letter-spacing: 2px;
+    color: var(--gold);
+    text-shadow: 3px 3px 0 #e3157a, 6px 6px 0 #14102e, 0 0 18px rgba(255,210,63,.55);
+  }
+  .graffiti .b {
+    display: block; font-size: 33px; line-height: 1.1; margin-top: 4px; letter-spacing: 1px;
+    color: #4ff0d0;
+    text-shadow: 2px 2px 0 #14102e, 4px 4px 0 #e3157a, 0 0 14px rgba(79,240,208,.55);
+  }
+  .drip { position: absolute; width: 5px; border-radius: 0 0 4px 4px; background: var(--gold); }
+  .d1 { left: 74px; top: 62px; height: 22px; } .d2 { left: 168px; top: 70px; height: 34px; }
+  .d3 { left: 276px; top: 66px; height: 16px; background: #e3157a; } .d4 { right: 70px; top: 96px; height: 26px; background: #4ff0d0; }
+
+  /* ---------- Vallas en perspectiva ---------- */
+  .vista { padding: 26px 0 14px; background: linear-gradient(#17102a, #0e0a1c); }
+  .row { position: relative; perspective: 620px; perspective-origin: 50% 50%; padding: 0 26px; margin-bottom: 32px; display: flex; }
+  .row.left { justify-content: flex-start; }
+  .row.right { justify-content: flex-end; }
+  .rig { position: relative; }
+  .left .rig { transform-origin: left center; transform: rotateY(17deg); }
+  .right .rig { transform-origin: right center; transform: rotateY(-17deg); }
+  .rig::before {
+    content: ""; position: absolute; top: -26px; bottom: -26px; width: 18px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 7px, rgba(255,210,90,.6) 7px 12px, transparent 12px 20px),
+      #141026;
+    border: 2px solid #2a2440;
+  }
+  .left .rig::before { left: -22px; } .right .rig::before { right: -22px; }
+
+  .bb {
+    position: relative; padding: 14px 16px 14px;
+    background: #05050a; border: 4px solid #22222e;
+  }
+  .bb::after { content: ""; position: absolute; inset: -4px; pointer-events: none; }
+  .bb h2 { margin-bottom: 10px; line-height: 1.05; }
+  .bb ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bb li { font-size: 13px; font-weight: 600; line-height: 1.3; padding-left: 16px; position: relative; color: #f5f5fa; }
+  .bb li::before { content: ""; position: absolute; left: 0; top: 4px; width: 7px; height: 7px; transform: rotate(45deg); }
+
+  /* Star Wars */
+  .sw { width: 86%; box-shadow: 0 0 0 2px #444, 0 0 28px 4px rgba(255,217,26,.45); background: radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 60%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 20%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 40% 85%, #fff 50%, transparent 51%), #03030a; }
+  .sw h2 { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 6px; color: #ffd91a; text-shadow: 0 0 10px rgba(255,217,26,.7), 0 3px 0 #7a5a00; }
+  .sw li::before { background: #ffd91a; }
+
+  /* Back to the Future */
+  .bf { width: 92%; box-shadow: 0 0 0 2px #444, 0 0 28px 4px rgba(255,61,113,.5); background: linear-gradient(#0a0612, #14081f); }
+  .bf h2 { font-family: "Monoton", cursive; font-weight: 400; font-size: 26px; letter-spacing: 2px; color: #ffb020; text-shadow: 0 0 12px rgba(255,120,30,.9); padding-bottom: 12px; position: relative; }
+  .bf h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(#ffb020 0 2px, transparent 2px 4px, #ff6a2b 4px 6px, transparent 6px 7px, #ff3d71 7px 9px); }
+  .bf li::before { background: #ff3d71; }
+
+  /* Jurassic Park */
+  .jp { width: 98%; box-shadow: 0 0 0 2px #444, 0 0 28px 4px rgba(230,30,30,.5); background: #0a0a08; }
+  .jp h2 {
+    font-family: "Alfa Slab One", serif; font-weight: 400; font-size: 21px; letter-spacing: 1px;
+    display: inline-block; padding: 7px 16px 6px; margin-bottom: 12px;
+    color: #ffd23f; background: #c4121a; border: 3px solid #ffd23f; border-radius: 40px / 50%;
+    text-shadow: 2px 2px 0 #000; box-shadow: 0 0 0 3px #000, 0 0 0 5px #c4121a;
+  }
+  .jp li::before { background: #ffd23f; }
+
+  /* ---------- Calle + pie ---------- */
+  .street { position: relative; height: 110px; background: #0e0a1c; }
+  .street svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "Press Start 2P", monospace; font-size: 8px;
+    padding: 12px 18px; background: #000; border-top: 3px solid #2a2a3a; color: #ddd;
+  }
+  footer .mark { color: var(--gold); }
+
+  @media (max-width: 440px) {
+    .roof-board h1 { font-size: 32px; }
+    .graffiti .a { font-size: 54px; } .graffiti .b { font-size: 22px; }
+    .d1, .d2, .d3, .d4 { display: none; }
+    .sw h2 { font-size: 22px; letter-spacing: 3px; } .bf h2 { font-size: 20px; } .jp h2 { font-size: 16px; }
+    .bb li { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 480 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="winW" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="5" height="7" fill="#ffd27a" opacity=".85"/></pattern>
+        <pattern id="winC" width="12" height="10" patternUnits="userSpaceOnUse"><rect x="3" y="2" width="5" height="5" fill="#6fd8ff" opacity=".7"/></pattern>
+        <pattern id="winP" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="4" height="6" fill="#ff7ad9" opacity=".7"/></pattern>
+      </defs>
+      <rect x="0"   y="150" width="62"  height="100" fill="#0b0818"/><rect x="0"   y="150" width="62"  height="100" fill="url(#winC)"/>
+      <rect x="52"  y="110" width="48"  height="140" fill="#100a20"/><rect x="52"  y="110" width="48"  height="140" fill="url(#winW)"/>
+      <rect x="92"  y="170" width="50"  height="80"  fill="#0d0a1c"/><rect x="92"  y="170" width="50"  height="80"  fill="url(#winP)"/>
+      <rect x="338" y="165" width="52"  height="85"  fill="#0d0a1c"/><rect x="338" y="165" width="52"  height="85"  fill="url(#winC)"/>
+      <rect x="382" y="105" width="52"  height="145" fill="#100a20"/><rect x="382" y="105" width="52"  height="145" fill="url(#winW)"/>
+      <rect x="426" y="140" width="54"  height="110" fill="#0b0818"/><rect x="426" y="140" width="54"  height="110" fill="url(#winP)"/>
+      <rect x="62"  y="188" width="356" height="62" fill="#090614"/><rect x="62" y="188" width="356" height="62" fill="url(#winW)" opacity=".8"/>
+      <rect x="62"  y="186" width="356" height="4"  fill="#241a3f"/>
+      <rect x="110" y="70" width="3" height="40" fill="#222"/><circle cx="111.5" cy="68" r="2.5" fill="#ff2a2a"/>
+    </svg>
+    <div class="roof-board"><h1>COMPLETADO</h1></div>
+    <div class="leg l"></div><div class="leg r"></div>
+  </header>
+
+  <section class="corner">
+    <div class="pole"></div>
+    <div class="stop" role="img" aria-label="VIBE MARKETING OS · ETAPA 2 · CLAUDE ME CONOCE">
+      <div class="stop-in">
+        <div><span>VIBE MARKETING OS</span><span class="dot">· ETAPA 2 ·</span><span>CLAUDE ME CONOCE</span></div>
+      </div>
+    </div>
+    <div class="cross"></div>
+  </section>
+
+  <section class="wall">
+    <div class="graffiti">
+      <span class="a">FREDDY</span>
+      <span class="b">HERNANDEZ RAMIREZ</span>
+    </div>
+    <i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>
+  </section>
+
+  <section class="vista">
+    <div class="row left"><div class="rig sw"><div class="bb sw" style="width:100%;box-shadow:none;border:0;padding:14px 16px;background:none">
+      <h2>CONSTRUYENDO</h2>
+      <ul>
+        <li>Estrategia de mercadeo de CORVI</li>
+        <li>Agentes de Claude Code para RRSS</li>
+        <li>Agencia de agentes de IA para pymes</li>
+      </ul>
+    </div></div></div>
+
+    <div class="row right"><div class="rig bf"><div class="bb bf" style="width:100%;box-shadow:none;border:0;padding:14px 16px;background:none">
+      <h2>CÓMO TRABAJO</h2>
+      <ul>
+        <li>Respuestas concisas, sin lenguaje publicitario</li>
+        <li>Datos precisos; si falta uno, preguntar</li>
+        <li>Cálculo completo y fuentes citadas</li>
+      </ul>
+    </div></div></div>
+
+    <div class="row left"><div class="rig jp"><div class="bb jp" style="width:100%;box-shadow:none;border:0;padding:14px 16px;background:none">
+      <h2>DEFINICIÓN DE HECHO</h2>
+      <ul>
+        <li>Cifras con unidad y fuente citada</li>
+        <li>Cumple el checklist de VOICE.md</li>
+      </ul>
+    </div></div></div>
+  </section>
+
+  <div class="street">
+    <svg viewBox="0 0 480 110" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,0 480,0 480,110 0,110" fill="#0e0a1c"/>
+      <polygon points="215,0 265,0 480,110 0,110" fill="#1b1b24"/>
+      <polygon points="238,0 242,0 252,22 228,22" fill="#ffd23f"/>
+      <polygon points="228,30 252,30 262,56 218,56" fill="#ffd23f"/>
+      <polygon points="214,66 266,66 282,110 198,110" fill="#ffd23f"/>
+      <polygon points="215,0 219,0 0,110 -4,110" fill="#8a8a9a" opacity=".5"/>
+      <polygon points="261,0 265,0 484,110 480,110" fill="#8a8a9a" opacity=".5"/>
+      <circle cx="40" cy="96" r="3" fill="#ff2a2a"/><circle cx="60" cy="100" r="3" fill="#ff2a2a"/>
+      <circle cx="420" cy="96" r="3" fill="#fff4c0"/><circle cx="440" cy="100" r="3" fill="#fff4c0"/>
+    </svg>
+  </div>
+
+  <footer>
+    <span id="fecha">27 OCT 2026</span>
+    <span class="mark">vibemarketer</span>
+  </footer>
+</main>
+<script>
+  (function () {
+    var m = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+    var d = new Date();
+    document.getElementById("fecha").textContent = d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(unlink:*)",
+      "Bash(shred:*)",
+      "Bash(trash:*)",
+      "Bash(sudo rm:*)",
+      "Bash(find:* -delete*)",
+      "Bash(find:* -exec rm*)"
+    ]
+  }
+}
