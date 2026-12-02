@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta Etapa 3 · MCPs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06111d; --deep:#0a2a4d; --blue:#0f4a73; --teal:#157f94; --aqua:#7fe0c8; --sand:#f2e3bc;
+  --paper:#f7ecd0; --gold:#ffc83d; --brown:#5a3319; --ink:#07182b;
+  --px:"Press Start 2P", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --body:"Inter", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;
+  background-image:conic-gradient(#0a1a2a 25%,transparent 0 50%,#0a1a2a 0 75%,transparent 0);background-size:8px 8px}
+#frame{width:1080px;height:1350px;flex:none}
+#scaler{width:1080px;height:1350px;transform-origin:top left}
+.card{
+  position:relative;width:1080px;height:1350px;overflow:hidden;
+  border:8px solid var(--brown);padding:24px 32px 22px;
+  display:flex;flex-direction:column;gap:12px;image-rendering:pixelated;
+  box-shadow:4px 4px 0 #000, 0 0 0 4px var(--gold);
+  background:
+    linear-gradient(var(--bg),var(--bg)) top left/14px 14px no-repeat,
+    linear-gradient(var(--bg),var(--bg)) top right/14px 14px no-repeat,
+    linear-gradient(var(--bg),var(--bg)) bottom left/14px 14px no-repeat,
+    linear-gradient(var(--bg),var(--bg)) bottom right/14px 14px no-repeat,
+    conic-gradient(rgba(7,24,43,.16) 25%,transparent 0 50%,rgba(7,24,43,.16) 0 75%,transparent 0) 0 0/8px 8px,
+    linear-gradient(180deg,#0a2a4d 0%,#0f4a73 32%,#157f94 66%,#2a9e9a 100%);
+  background-origin:border-box;
+}
+.top{display:flex;justify-content:space-between;align-items:center;height:62px;flex:none}
+.tag{font-family:var(--px);font-size:26px;color:var(--ink);background:var(--sand);border:6px solid var(--brown);padding:12px 18px;box-shadow:4px 4px 0 var(--ink)}
+.sem{display:flex;align-items:center;gap:12px;background:var(--ink);border:6px solid var(--gold);box-shadow:4px 4px 0 #000;padding:6px 16px 6px 10px;height:62px}
+.sem svg{display:block;flex:none}
+.sem span{font-family:var(--px);font-size:24px;color:#e0463a;text-shadow:2px 2px 0 #000;white-space:nowrap}
+.art{flex:none;height:220px;border:8px solid var(--brown);box-shadow:4px 4px 0 var(--ink);overflow:hidden;background:#157f94}
+.art svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;image-rendering:pixelated}
+.board{flex:none;text-align:center;color:var(--paper);font-family:var(--px);font-size:19px;line-height:1;padding:16px 10px;
+  background:repeating-linear-gradient(180deg,#7a4521 0 14px,#6a3a1b 14px 18px);
+  border:6px solid var(--brown);box-shadow:4px 4px 0 var(--ink);text-shadow:2px 2px 0 var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board b{color:var(--gold);font-weight:400}
+.name{flex:none;text-align:center;font-family:var(--px);font-size:56px;line-height:1.2;color:var(--sand);
+  text-shadow:4px 4px 0 var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{flex:none;display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:14px}
+.stat{background:var(--ink);color:var(--paper);border:4px solid var(--gold);box-shadow:4px 4px 0 #000;padding:10px 12px;min-width:0;height:94px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .k{font-family:var(--px);font-size:14px;color:var(--gold);line-height:1.2;white-space:nowrap}
+.stat .v{font-family:var(--body);font-weight:700;font-size:28px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v.s{font-size:24px}
+.inv{flex:none;display:flex;flex-direction:column;gap:10px}
+.slot{background:var(--paper);border:3px solid var(--brown);box-shadow:4px 4px 0 var(--ink);padding:0 14px;height:80px;min-width:0;
+  display:grid;grid-template-columns:48px 300px 1fr 92px 74px;gap:14px;align-items:center}
+.slot .ico{width:48px;height:48px;background:var(--teal);border:3px solid var(--brown);display:grid;place-items:center;font-family:var(--px);font-size:20px;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+.slot h3{font-family:var(--px);font-size:15px;line-height:1.3;color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:26px;background:var(--ink);padding:3px;border:3px solid var(--brown);min-width:0}
+.bar i{background:#27475f}
+.bar i.on{background:var(--aqua);box-shadow:inset 0 -3px 0 #2fb5ad}
+.bar.nd{display:flex;align-items:center;justify-content:center;background:#c9d4da;padding:0}
+.bar.nd span{font-family:var(--body);font-weight:700;font-size:22px;color:var(--ink)}
+.slot .cnt{font-family:var(--body);font-weight:700;font-size:22px;color:var(--ink);white-space:nowrap;text-align:right}
+.st{font-family:var(--px);font-size:15px;text-align:center;padding:8px 0;border:3px solid var(--ink);white-space:nowrap}
+.st.ok{background:#3fbf6a;color:var(--ink)}
+.st.err{background:#e0463a;color:#fff}
+.slot.more{grid-template-columns:48px 300px 1fr;background:var(--sand);outline:3px dashed var(--teal);outline-offset:-9px}
+.slot.more .ico{background:#c98a1a}
+.slot.more .det{font-family:var(--body);font-weight:700;font-size:24px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip{flex:none;background:var(--ink);border:4px solid #e0463a;box-shadow:4px 4px 0 #000;padding:12px 16px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;min-height:104px}
+.tip svg{display:block}
+.tip .a{font-family:var(--body);font-weight:700;font-size:25px;line-height:1.25;color:var(--paper);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tip .o{font-family:var(--body);font-weight:500;font-size:22px;line-height:1.3;color:var(--aqua);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip .t{min-width:0}
+.foot{margin-top:auto;flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}
+.foot .px{font-family:var(--px);font-size:15px;line-height:1.4;white-space:nowrap;color:var(--paper);text-shadow:2px 2px 0 var(--ink)}
+.foot .r{font-family:var(--body);font-weight:700;font-size:22px;white-space:nowrap;text-align:right;color:var(--paper);text-shadow:2px 2px 0 var(--ink)}
+</style>
+</head>
+<body>
+<div id="frame"><div id="scaler">
+<main class="card" id="card">
+
+  <div class="top">
+    <div class="tag">CARTA 3/5</div>
+    <div class="sem"><svg viewBox="0 0 12 12" width="44" height="44" shape-rendering="crispEdges"><rect x="3" y="0" width="6" height="1" fill="#07182b"/><rect x="1" y="1" width="10" height="1" fill="#07182b"/><rect x="0" y="2" width="12" height="1" fill="#07182b"/><rect x="0" y="3" width="12" height="1" fill="#07182b"/><rect x="0" y="4" width="12" height="1" fill="#07182b"/><rect x="0" y="5" width="12" height="1" fill="#07182b"/><rect x="0" y="6" width="12" height="1" fill="#07182b"/><rect x="0" y="7" width="12" height="1" fill="#07182b"/><rect x="0" y="8" width="12" height="1" fill="#07182b"/><rect x="0" y="9" width="12" height="1" fill="#07182b"/><rect x="1" y="10" width="10" height="1" fill="#07182b"/><rect x="3" y="11" width="6" height="1" fill="#07182b"/><rect x="4" y="1" width="4" height="1" fill="#e0463a"/><rect x="2" y="2" width="8" height="1" fill="#e0463a"/><rect x="1" y="3" width="10" height="1" fill="#e0463a"/><rect x="1" y="4" width="10" height="1" fill="#e0463a"/><rect x="1" y="5" width="10" height="1" fill="#e0463a"/><rect x="1" y="6" width="10" height="1" fill="#e0463a"/><rect x="1" y="7" width="10" height="1" fill="#e0463a"/><rect x="1" y="8" width="10" height="1" fill="#e0463a"/><rect x="2" y="9" width="8" height="1" fill="#e0463a"/><rect x="4" y="10" width="4" height="1" fill="#e0463a"/><rect x="3" y="3" width="2" height="2" fill="#ffffff" opacity=".55"/><rect x="3" y="8" width="6" height="2" fill="#7a1a12" opacity=".55"/></svg><span>ROJO</span></div>
+  </div>
+
+  <div class="art">
+<svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="1000" height="220" fill="#f9d7a0"/>
+  <rect y="0"  width="1000" height="30" fill="#6a4f93"/>
+  <rect y="30" width="1000" height="25" fill="#a45f8f"/>
+  <rect y="55" width="1000" height="25" fill="#d9788a"/>
+  <rect y="80" width="1000" height="20" fill="#f0a572"/>
+  <rect y="100" width="1000" height="20" fill="#f9d7a0"/>
+  <g fill="#ffc83d"><rect x="810" y="76" width="80" height="44"/><rect x="796" y="90" width="108" height="30"/><rect x="822" y="68" width="56" height="8"/></g>
+  <g fill="#fff0a8"><rect x="822" y="84" width="40" height="8"/></g>
+  <g fill="#fbe9c2" opacity=".85"><rect x="60" y="22" width="90" height="8"/><rect x="80" y="14" width="46" height="8"/><rect x="640" y="46" width="100" height="8"/><rect x="660" y="38" width="50" height="8"/></g>
+  <rect y="120" width="1000" height="100" fill="#157f94"/>
+  <rect y="120" width="1000" height="10" fill="#f0a572" opacity=".55"/>
+  <rect y="140" width="1000" height="26" fill="#12708a"/>
+  <rect y="184" width="1000" height="36" fill="#0f5a7a"/>
+  <g fill="#7fe0c8" opacity=".6"><rect x="200" y="132" width="30" height="4"/><rect x="480" y="138" width="40" height="4"/><rect x="740" y="130" width="36" height="4"/><rect x="900" y="146" width="30" height="4"/><rect x="560" y="200" width="44" height="4"/><rect x="330" y="206" width="34" height="4"/></g>
+  <g fill="#fff0a8" opacity=".5"><rect x="836" y="124" width="48" height="4"/><rect x="824" y="132" width="72" height="4"/><rect x="842" y="140" width="36" height="4"/></g>
+  <rect x="260" y="198" width="80" height="6" fill="#0b3a5a"/><rect x="255" y="184" width="90" height="14" fill="#e3c88b"/><rect x="265" y="176" width="70" height="8" fill="#e3c88b"/><rect x="278" y="168" width="44" height="8" fill="#3f9d5a"/><rect x="255" y="194" width="90" height="4" fill="#b99a5c"/><rect x="306" y="144" width="6" height="24" fill="#6a3a1b"/><rect x="294" y="134" width="30" height="6" fill="#2f7d4a"/><rect x="286" y="140" width="14" height="6" fill="#3f9d5a"/><rect x="318" y="140" width="14" height="6" fill="#3f9d5a"/><rect x="380" y="206" width="80" height="6" fill="#0b3a5a"/><rect x="375" y="192" width="90" height="14" fill="#e3c88b"/><rect x="385" y="184" width="70" height="8" fill="#e3c88b"/><rect x="398" y="176" width="44" height="8" fill="#3f9d5a"/><rect x="375" y="202" width="90" height="4" fill="#b99a5c"/><rect x="426" y="152" width="6" height="24" fill="#6a3a1b"/><rect x="414" y="142" width="30" height="6" fill="#2f7d4a"/><rect x="406" y="148" width="14" height="6" fill="#3f9d5a"/><rect x="438" y="148" width="14" height="6" fill="#3f9d5a"/><rect x="500" y="194" width="80" height="6" fill="#0b3a5a"/><rect x="495" y="180" width="90" height="14" fill="#e3c88b"/><rect x="505" y="172" width="70" height="8" fill="#e3c88b"/><rect x="518" y="164" width="44" height="8" fill="#3f9d5a"/><rect x="495" y="190" width="90" height="4" fill="#b99a5c"/><rect x="546" y="140" width="6" height="24" fill="#6a3a1b"/><rect x="534" y="130" width="30" height="6" fill="#2f7d4a"/><rect x="526" y="136" width="14" height="6" fill="#3f9d5a"/><rect x="558" y="136" width="14" height="6" fill="#3f9d5a"/><rect x="620" y="204" width="80" height="6" fill="#0b3a5a"/><rect x="615" y="190" width="90" height="14" fill="#e3c88b"/><rect x="625" y="182" width="70" height="8" fill="#e3c88b"/><rect x="638" y="174" width="44" height="8" fill="#3f9d5a"/><rect x="615" y="200" width="90" height="4" fill="#b99a5c"/><rect x="666" y="150" width="6" height="24" fill="#6a3a1b"/><rect x="654" y="140" width="30" height="6" fill="#2f7d4a"/><rect x="646" y="146" width="14" height="6" fill="#3f9d5a"/><rect x="678" y="146" width="14" height="6" fill="#3f9d5a"/><rect x="740" y="196" width="80" height="6" fill="#0b3a5a"/><rect x="735" y="182" width="90" height="14" fill="#e3c88b"/><rect x="745" y="174" width="70" height="8" fill="#e3c88b"/><rect x="758" y="166" width="44" height="8" fill="#3f9d5a"/><rect x="735" y="192" width="90" height="4" fill="#b99a5c"/><rect x="786" y="142" width="6" height="24" fill="#6a3a1b"/><rect x="774" y="132" width="30" height="6" fill="#2f7d4a"/><rect x="766" y="138" width="14" height="6" fill="#3f9d5a"/><rect x="798" y="138" width="14" height="6" fill="#3f9d5a"/><rect x="860" y="202" width="80" height="6" fill="#0b3a5a"/><rect x="855" y="188" width="90" height="14" fill="#e3c88b"/><rect x="865" y="180" width="70" height="8" fill="#e3c88b"/><rect x="878" y="172" width="44" height="8" fill="#3f9d5a"/><rect x="855" y="198" width="90" height="4" fill="#b99a5c"/><rect x="906" y="148" width="6" height="24" fill="#6a3a1b"/><rect x="894" y="138" width="30" height="6" fill="#2f7d4a"/><rect x="886" y="144" width="14" height="6" fill="#3f9d5a"/><rect x="918" y="144" width="14" height="6" fill="#3f9d5a"/>
+  <g>
+    <rect x="360" y="94" width="14" height="34" fill="#5a3319"/><rect x="626" y="94" width="14" height="34" fill="#5a3319"/>
+    <rect x="310" y="14" width="380" height="84" fill="#07182b"/>
+    <rect x="318" y="22" width="364" height="68" fill="#8a5127"/>
+    <rect x="318" y="22" width="364" height="8" fill="#a8672f"/>
+    <rect x="318" y="50" width="364" height="3" fill="#6a3a1b"/><rect x="318" y="76" width="364" height="3" fill="#6a3a1b"/>
+    <rect x="326" y="30" width="8" height="8" fill="#ffc83d"/><rect x="666" y="30" width="8" height="8" fill="#ffc83d"/>
+    <rect x="326" y="74" width="8" height="8" fill="#ffc83d"/><rect x="666" y="74" width="8" height="8" fill="#ffc83d"/>
+    <text x="500" y="67" text-anchor="middle" font-family="'Press Start 2P', ui-monospace, Menlo, monospace" font-size="30" fill="#ffc83d" stroke="#07182b" stroke-width="7" paint-order="stroke" stroke-linejoin="miter">COMPLETADO</text>
+  </g>
+  <rect x="174" y="154" width="726" height="4" fill="#07182b"/><rect x="174" y="154" width="726" height="1" fill="#2e6d8f"/><rect x="298" y="154" width="4" height="14" fill="#07182b"/><rect x="292" y="160" width="16" height="8" fill="#ffc83d"/><rect x="292" y="160" width="16" height="2" fill="#fff0a8"/><rect x="418" y="154" width="4" height="22" fill="#07182b"/><rect x="412" y="168" width="16" height="8" fill="#ffc83d"/><rect x="412" y="168" width="16" height="2" fill="#fff0a8"/><rect x="538" y="154" width="4" height="10" fill="#07182b"/><rect x="532" y="156" width="16" height="8" fill="#ffc83d"/><rect x="532" y="156" width="16" height="2" fill="#fff0a8"/><rect x="658" y="154" width="4" height="20" fill="#07182b"/><rect x="652" y="166" width="16" height="8" fill="#ffc83d"/><rect x="652" y="166" width="16" height="2" fill="#fff0a8"/><rect x="778" y="154" width="4" height="12" fill="#07182b"/><rect x="772" y="158" width="16" height="8" fill="#ffc83d"/><rect x="772" y="158" width="16" height="2" fill="#fff0a8"/><rect x="898" y="154" width="4" height="18" fill="#07182b"/><rect x="892" y="164" width="16" height="8" fill="#ffc83d"/><rect x="892" y="164" width="16" height="2" fill="#fff0a8"/>
+  <g>
+    <rect x="0" y="170" width="260" height="10" fill="#8a5127"/><rect x="0" y="170" width="260" height="3" fill="#a8672f"/>
+    <rect x="0" y="180" width="260" height="4" fill="#3a2112"/>
+    <rect x="20" y="184" width="14" height="36" fill="#5a3319"/><rect x="120" y="184" width="14" height="36" fill="#5a3319"/><rect x="226" y="184" width="14" height="36" fill="#5a3319"/>
+    <g transform="translate(0,-26)">
+      <rect x="116" y="84" width="8" height="18" fill="#07182b"/><rect x="108" y="76" width="24" height="10" fill="#e0463a"/>
+      <rect x="80" y="100" width="80" height="64" fill="#07182b"/><rect x="86" y="106" width="68" height="52" fill="#c9ccd8"/><rect x="86" y="106" width="68" height="10" fill="#e8eaf2"/>
+      <rect x="90" y="122" width="26" height="20" fill="#07182b"/><rect x="124" y="122" width="26" height="20" fill="#07182b"/><rect x="116" y="128" width="8" height="6" fill="#07182b"/>
+      <rect x="94" y="126" width="18" height="12" fill="#ffc83d"/><rect x="128" y="126" width="18" height="12" fill="#ffc83d"/>
+      <rect x="98" y="130" width="6" height="4" fill="#07182b"/><rect x="132" y="130" width="6" height="4" fill="#07182b"/>
+      <rect x="104" y="148" width="32" height="6" fill="#07182b"/>
+      <rect x="90" y="164" width="60" height="32" fill="#07182b"/><rect x="96" y="168" width="48" height="28" fill="#8d92a8"/>
+      <rect x="112" y="174" width="16" height="10" fill="#ffc83d"/>
+      <rect x="66" y="170" width="24" height="12" fill="#c9ccd8"/><rect x="150" y="170" width="24" height="12" fill="#c9ccd8"/>
+    </g>
+  </g>
+</svg>
+  </div>
+
+  <div class="board">VIBE MARKETING OS · <b>ETAPA 3</b> · MCPs</div>
+
+  <div class="name">freddyhernandez</div>
+
+  <div class="stats">
+    <div class="stat"><span class="k">MCPs</span><span class="v">11</span></div>
+    <div class="stat"><span class="k">TOOLS</span><span class="v">248</span></div>
+    <div class="stat"><span class="k">CONTEXTO</span><span class="v s">mídelo con /context</span></div>
+  </div>
+
+  <div class="inv">
+<div class="slot"><div class="ico">G</div><h3>gemini-notebook-mcp</h3><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="cnt">55 tools</span><span class="st ok">OK</span></div>
+<div class="slot"><div class="ico">C</div><h3>Canva</h3><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="cnt">45 tools</span><span class="st ok">OK</span></div>
+<div class="slot"><div class="ico">F</div><h3>Firecrawl</h3><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="cnt">34 tools</span><span class="st ok">OK</span></div>
+<div class="slot"><div class="ico">S</div><h3>Sent</h3><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="cnt">25 tools</span><span class="st ok">OK</span></div>
+<div class="slot"><div class="ico">C</div><h3>Claude in Chrome</h3><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="cnt">20 tools</span><span class="st ok">OK</span></div>
+<div class="slot more"><div class="ico">+</div><h3>+6 más</h3><span class="det">5 OK · 1 con ERROR</span></div>
+  </div>
+
+  <div class="tip">
+    <svg viewBox="0 0 12 12" width="44" height="44" shape-rendering="crispEdges"><rect x="3" y="0" width="6" height="1" fill="#07182b"/><rect x="1" y="1" width="10" height="1" fill="#07182b"/><rect x="0" y="2" width="12" height="1" fill="#07182b"/><rect x="0" y="3" width="12" height="1" fill="#07182b"/><rect x="0" y="4" width="12" height="1" fill="#07182b"/><rect x="0" y="5" width="12" height="1" fill="#07182b"/><rect x="0" y="6" width="12" height="1" fill="#07182b"/><rect x="0" y="7" width="12" height="1" fill="#07182b"/><rect x="0" y="8" width="12" height="1" fill="#07182b"/><rect x="0" y="9" width="12" height="1" fill="#07182b"/><rect x="1" y="10" width="10" height="1" fill="#07182b"/><rect x="3" y="11" width="6" height="1" fill="#07182b"/><rect x="4" y="1" width="4" height="1" fill="#e0463a"/><rect x="2" y="2" width="8" height="1" fill="#e0463a"/><rect x="1" y="3" width="10" height="1" fill="#e0463a"/><rect x="1" y="4" width="10" height="1" fill="#e0463a"/><rect x="1" y="5" width="10" height="1" fill="#e0463a"/><rect x="1" y="6" width="10" height="1" fill="#e0463a"/><rect x="1" y="7" width="10" height="1" fill="#e0463a"/><rect x="1" y="8" width="10" height="1" fill="#e0463a"/><rect x="2" y="9" width="8" height="1" fill="#e0463a"/><rect x="4" y="10" width="4" height="1" fill="#e0463a"/><rect x="3" y="3" width="2" height="2" fill="#ffffff" opacity=".55"/><rect x="3" y="8" width="6" height="2" fill="#7a1a12" opacity=".55"/></svg>
+    <div class="t"><div class="a">Probable exceso de contexto: desactiva MCPs que no uses en este proyecto</div><div class="o">Orientativo: mide el coste real con /context</div></div>
+  </div>
+
+  <div class="foot">
+    <span class="px">15 NOV 2026</span>
+    <span class="px">vibemarketer</span>
+    <span class="r">ETAPA 4 → desbloquea tu próxima carta</span>
+  </div>
+
+</main>
+</div></div>
+<script>
+(function(){
+  var f=document.getElementById('frame'), s=document.getElementById('scaler');
+  function fit(){
+    var k=Math.min(window.innerWidth/1080, window.innerHeight/1350)*0.97;
+    s.style.transform='scale('+k+')';
+    f.style.width=(1080*k)+'px'; f.style.height=(1350*k)+'px';
+  }
+  window.addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>

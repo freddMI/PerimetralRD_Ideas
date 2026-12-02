@@ -15,5 +15,27 @@
       "Bash(find:* -delete*)",
       "Bash(find:* -exec rm*)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_playwright_playwright__browser_click",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/confirmar_post.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Read|Edit|Write|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger_env.py\""
+          }
+        ]
+      }
+    ]
   }
 }
